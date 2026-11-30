@@ -46,7 +46,7 @@ ditto "$build/BSKJCharger.app" "$app"
 bin="$app/Contents/MacOS"
 ditto src/resources/firmware-catalog "$app/Contents/Resources/firmware-catalog"
 cp "$build/ChargeStudioMcp" "$bin/ChargeStudioMcp"
-"$qt_prefix/bin/macdeployqt" "$app" "-executable=$bin/ChargeStudioMcp" -no-codesign
+"$qt_prefix/bin/macdeployqt" "$app" "-executable=$bin/ChargeStudioMcp"
 codesign --force --deep --sign - "$app"
 codesign --verify --deep --strict "$app"
 otool -L "$bin/BSKJCharger" "$bin/ChargeStudioMcp"
