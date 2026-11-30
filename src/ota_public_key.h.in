@@ -1,0 +1,4 @@
+#pragma once
+// Provisioned at build time by the distributor. Never trust a key from the package.
+inline constexpr char OtaSigningPublicKey[] = R"OTAPEM(@OTA_PUBLIC_PEM@)OTAPEM";
+inline constexpr char OtaLoopbackCa[] = R"OTAPEM(@OTA_LOOPBACK_CA@)OTAPEM";

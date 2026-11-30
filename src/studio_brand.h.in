@@ -1,0 +1,8 @@
+#pragma once
+
+#define STUDIO_NAME_ZH "@STUDIO_NAME_ZH@"
+#define STUDIO_NAME_EN "@STUDIO_NAME_EN@"
+#define STUDIO_ORGANIZATION "@STUDIO_BRAND@"
+#define STUDIO_EXECUTABLE "@STUDIO_EXECUTABLE@"
+#define STUDIO_ICON_RESOURCE ":/workbench/resources/@STUDIO_ICON@"
+#define STUDIO_LOGO_RESOURCE ":/workbench/resources/@STUDIO_LOGO@"

@@ -1,0 +1,25 @@
+name: macOS Apple Silicon demo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt 6.8
+        run: |
+          python3 -m venv "$RUNNER_TEMP/qt-venv"
+          "$RUNNER_TEMP/qt-venv/bin/pip" install aqtinstall
+          "$RUNNER_TEMP/qt-venv/bin/aqt" install-qt mac desktop 6.8.3 clang_64 -O "$RUNNER_TEMP/Qt"
+          echo "BSKJ_QT_PREFIX=$RUNNER_TEMP/Qt/6.8.3/macos" >> "$GITHUB_ENV"
+      - name: Build and package
+        run: bash build.command
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BSKJCharger-Mac-Demo-arm64
+          path: dist/mac.*/BSKJCharger-Mac-Demo-arm64.zip
+          if-no-files-found: error
