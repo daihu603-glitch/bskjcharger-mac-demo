@@ -13,6 +13,9 @@ QStringList catalogLocations()
 {
     QDir folder(QCoreApplication::applicationDirPath());
     QStringList paths{folder.filePath(QStringLiteral("firmware-catalog")), QStringLiteral(":/firmware-catalog")};
+#ifdef Q_OS_MACOS
+    paths.insert(1, folder.absoluteFilePath(QStringLiteral("../Resources/firmware-catalog")));
+#endif
     const auto custom = qEnvironmentVariable("VINA_FIRMWARE_CATALOG");
     if (!custom.isEmpty())
         paths.append(custom);

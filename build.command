@@ -44,11 +44,13 @@ stage="$(mktemp -d "$PWD/dist/mac.XXXXXX")"
 app="$stage/BSKJCharger.app"
 ditto "$build/BSKJCharger.app" "$app"
 bin="$app/Contents/MacOS"
-ditto src/resources/firmware-catalog "$bin/firmware-catalog"
+ditto src/resources/firmware-catalog "$app/Contents/Resources/firmware-catalog"
 cp "$build/ChargeStudioMcp" "$bin/ChargeStudioMcp"
-"$qt_prefix/bin/macdeployqt" "$app" "-executable=$bin/ChargeStudioMcp"
+"$qt_prefix/bin/macdeployqt" "$app" "-executable=$bin/ChargeStudioMcp" -no-codesign
+codesign --force --deep --sign - "$app"
 codesign --verify --deep --strict "$app"
 otool -L "$bin/BSKJCharger" "$bin/ChargeStudioMcp"
+"$bin/BSKJCharger" --smoke-test
 ditto -c -k --sequesterRsrc --keepParent "$app" "$stage/BSKJCharger-Mac-Demo-$(uname -m).zip"
 echo "Delivery ZIP: $stage/BSKJCharger-Mac-Demo-$(uname -m).zip"
 if [[ -z "${CI:-}" ]]; then open "$stage"; fi
